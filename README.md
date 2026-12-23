@@ -1,32 +1,62 @@
-# Covid-19 Infection ETL Project
-By Sree chakra reddy 
+# COVID-19 Data Pipeline
 
-## Project Proposal
-Based upon the data compiled by John Hopkins University, I want to explore ''' Insert reasons here'''
-This will be done by extracting the CSV data and migrating it to a PostgreSQL Database.  
+Turns wide daily case tables into a clean database format.
 
-## Project Description
-I found data from `data.data.org` that had been compiled from John Hopkins University.  I filtered the data for March 2020 and evaluated the number of cases with respect to the deaths, recovery, and the confirmed cases.  
+<!-- demo:start -->
+[![Watch the demo of COVID-19 Data Pipeline](https://sreechakra180.github.io/project-videos/etl-project-scr/thumb.jpg)](https://sreechakra180.github.io/project-videos/etl-project-scr/)
 
-## Finding Data
-All of the data that we used were from `https://data.humdata.org/dataset/novel-coronavirus-2019-ncov-cases` where they compiled by the John Hopkins University Center for Systems Science and Engineering (JHU CSSE) from various sources that include the World Health Organisations, Hong Kong Department of Health, European Centre for Disease Prevention and Control, etc.  This data is always being updated so we are narrowing the scope to the month of March.
+**[Watch the video](https://sreechakra180.github.io/project-videos/etl-project-scr/)** (2:53, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/etl-project-scr/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
-## Data Cleanup and Analysis
+**Status:** Completed - saved results shown
+<!-- demo:end -->
 
-* TRANSFORMATION STEPS
-My transformation steps I needed to clean the data to be readable, presentable, and easy for me to query in the later stages.  This was done by:
-  * Developing a cleaning function in python that would select the data in the month of March 2020.  This was applied to all datasets that I have.
-  * All of the dates that have in the data sets we treated as values through the `pd.melt` function in Pandas.
-  * Found a way of finding the daily increase with respect to each table.  This value was converted from a float to an integer
+## The problem
 
-* LOADING STEPS
-  * I established a connection to a local PostgreSQL server in our desktop to store the data
-  * I have a schema that just makes the tables and we can confirm it throught `engine.table_names()`
-  * I pushed the Pandas DataFrame to the local PostgreSQL server so I can retrieve and query the data in our Jupyter Notebook
+Public case data has one column for each day. That is hard to query and hard to join with other data.
 
-* Analysis / SQL Queries
-In this part, I want to find:
-  * Top 5 countries with the most/least confirmed cases
-  * Top 5 countries with the most/least deaths
-  * Top 5 countries with the most/least recovered
-  * Date in March with the most confirmed/deaths/recovered
+## What it does
+
+- Three source files
+- Wide to long format
+- Daily increase for each country
+- Database schema and diagram
+
+## How it works
+
+```mermaid
+flowchart LR
+    n00["Extract<br/>Case CSV files"]
+    n10["Transform<br/>Long format, daily change"]
+    n20["Clean CSV<br/>Three tables"]
+    n30["Load<br/>PostgreSQL"]
+    n00 --> n10
+    n10 --> n20
+    n20 --> n30
+```
+
+| Part | Where | What it does |
+|---|---|---|
+| Extract | `Part-01-Extract/Extract.ipynb` | Download |
+| Transform | `Part-02-Transform/Transform.ipynb` | Clean and reshape |
+| Load | `Part-03-Load/Load_new.ipynb` | Write to the database |
+| Schema | `schema.sql` | Tables and keys |
+
+## Design decisions
+
+- Long format makes queries simple
+
+## Run it
+
+```
+Run the notebooks in Part-01, Part-02 and Part-03
+psql -f schema.sql
+```
+
+## Built with
+
+Python, pandas, Jupyter, PostgreSQL
+
+## Known limits
+
+- The PostgreSQL step was not run
+- Data covers March 2020 only
