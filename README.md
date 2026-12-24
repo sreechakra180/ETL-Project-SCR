@@ -5,7 +5,7 @@ Turns wide daily case tables into a clean database format.
 <!-- demo:start -->
 [![Watch the demo of COVID-19 Data Pipeline](https://sreechakra180.github.io/project-videos/etl-project-scr/thumb.jpg)](https://sreechakra180.github.io/project-videos/etl-project-scr/)
 
-**[Watch the video](https://sreechakra180.github.io/project-videos/etl-project-scr/)** (2:53, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/etl-project-scr/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
+**[Watch the video](https://sreechakra180.github.io/project-videos/etl-project-scr/)** (3:09, AI voice) · **[MP4 file](https://sreechakra180.github.io/project-videos/etl-project-scr/video.mp4)** · [Architecture](./ARCHITECTURE.md) · [Narration script](./DEMO_SCRIPT.md)
 
 **Status:** Completed - saved results shown
 <!-- demo:end -->
